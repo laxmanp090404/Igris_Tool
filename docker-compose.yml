@@ -1,0 +1,13 @@
+# docker-compose.yml
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/code/app  # Mounts your local app code into the container for live reloading
+      - ./reports:/code/reports # Mounts the reports folder
+      - ./test_repos:/code/test_repos # Mounts the test repos folder
+    env_file:
+      - .env
